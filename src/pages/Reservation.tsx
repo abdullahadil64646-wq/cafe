@@ -18,7 +18,7 @@ name,
 phone,
 email,
 party_size: party,
-reserved_for_iso: whenIso,
+reserved_for: whenIso,
 })
 alert('Reservation requested!')
 }
