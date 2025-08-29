@@ -1,5 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Coffee, Menu, ShoppingCart } from "lucide-react";
+import { AuthButton } from './AuthButton'
+
 
 const Header = () => {
   return (
@@ -35,6 +37,7 @@ const Header = () => {
           </Button>
         </div>
       </div>
+      <AuthButton />
     </header>
   );
 };

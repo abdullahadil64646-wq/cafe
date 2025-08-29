@@ -1,26 +1,56 @@
-import { supabase } from '@/integrations/supabase/client'
+import { supabase } from "@/integrations/supabase/client"
+import type { Database } from "@/integrations/supabase/types"
 
-export async function listPublicCafes() {
-  return await supabase.from('cafes').select('*').eq('is_public', true)
-}
+type Cafe = Database["public"]["Tables"]["cafes"]["Row"]
+type MenuCategory = Database["public"]["Tables"]["menu_categories"]["Row"]
+type MenuItem = Database["public"]["Tables"]["menu_items"]["Row"]
 
-export async function listPublicMenu(cafe_id: string) {
-  const { data: categories, error } = await supabase
-    .from('menu_categories')
-    .select('id,name,sort_order')
-    .eq('cafe_id', cafe_id)
-    .eq('is_public', true)
-    .order('sort_order')
+export async function listPublicCafes(): Promise<Cafe[]> {
+  const { data, error } = await supabase
+    .from("cafes")
+    .select("*")
+    .eq("is_public", true)
+    .order("created_at", { ascending: false })
+
   if (error) throw error
-
-  const { data: items, error: e2 } = await supabase
-    .from('menu_items')
-    .select('id,name,description,price,image_url,category_id,is_available')
-    .eq('cafe_id', cafe_id)
-    .eq('is_public', true)
-    .eq('is_available', true)
-    .order('sort_order')
-  if (e2) throw e2
-
-  return { categories, items }
+  return data ?? []
 }
+
+export async function getCafeBySlug(slug: string): Promise<Cafe | null> {
+  const { data, error } = await supabase
+    .from("cafes")
+    .select("*")
+    .eq("slug", slug)
+    .maybeSingle()
+
+  if (error) throw error
+  return data ?? null
+}
+
+export async function getPublicMenu(cafe_id: string): Promise<{
+  categories: MenuCategory[]
+  items: MenuItem[]
+}> {
+  const cats = await supabase
+    .from("menu_categories")
+    .select("*")
+    .eq("cafe_id", cafe_id)
+    .eq("is_public", true)
+    .order("sort_order", { ascending: true })
+  if (cats.error) throw cats.error
+
+  const items = await supabase
+    .from("menu_items")
+    .select("*")
+    .eq("cafe_id", cafe_id)
+    .eq("is_public", true)
+    .eq("is_available", true)
+    .order("sort_order", { ascending: true })
+  if (items.error) throw items.error
+
+  return {
+    categories: cats.data ?? [],
+    items: items.data ?? [],
+  }
+}
+

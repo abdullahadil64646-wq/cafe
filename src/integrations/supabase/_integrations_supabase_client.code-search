@@ -1,0 +1,27 @@
+# Query: @/integrations/supabase/client
+# ContextLines: 1
+
+5 results - 5 files
+
+cafe-sip-shop-hub\src\api\cafe.ts:
+  1:  import { supabase } from '@/integrations/supabase/client.e'
+  2  
+
+cafe-sip-shop-hub\src\components\AuthButton.tsx:
+  1: import { supabase } from '@/integrations/supabase/client.env'
+  2  
+
+cafe-sip-shop-hub\src\hooks\supabaseauth.ts:
+  1  import { useEffect, useState } from 'react'
+  2: import { supabase } from '@/integrations/supabase/client.env'
+  3  import type { Session } from '@supabase/supabase-js'
+
+cafe-sip-shop-hub\src\integrations\supabase\client.ts:
+  8  // Import the supabase client like this:
+  9: // import { supabase } from "@/integrations/supabase/client";
+  10  
+
+cafe-sip-shop-hub\src\pages\Dashboard.tsx:
+  2  import { useEffect, useState } from 'react'
+  3: import { supabase } from '@/integrations/supabase/client.env'
+  4  

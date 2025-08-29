@@ -18,4 +18,6 @@ export default function AuthButton() {
       <button className="btn" onClick={signOut}>Logout</button>
     </div>
   )
+
 }
+export { AuthButton }

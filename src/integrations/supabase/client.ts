@@ -2,16 +2,12 @@
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from './types';
 
-const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || "https://oksjdxicwnrgffveozgu.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9rc2pkeGljd25yZ2ZmdmVvemd1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTYxMDg4NzAsImV4cCI6MjA3MTY4NDg3MH0.UmyaXR9cIG2xSKNKYgibBpHRZhgcEtH4Ak4oiHw_Zcc";
+const FALLBACK_URL = 'https://oksjdxicwnrgffveozgu.supabase.co'
+const FALLBACK_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9rc2pkeGljd25yZ2ZmdmVvemd1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTYxMDg4NzAsImV4cCI6MjA3MTY4NDg3MH0.UmyaXR9cIG2xSKNKYgibBpHRZhgcEtH4Ak4oiHw_Zcc'
 
-// Import the supabase client like this:
-// import { supabase } from "@/integrations/supabase/client";
+const url  = import.meta.env.VITE_SUPABASE_URL  ?? FALLBACK_URL
+const anon = import.meta.env.VITE_SUPABASE_ANON_KEY ?? FALLBACK_ANON
 
-export const supabase = createClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-  auth: {
-    storage: localStorage,
-    persistSession: true,
-    autoRefreshToken: true,
-  }
-});
+export const supabase = createClient<Database>(url, anon, {
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+})
