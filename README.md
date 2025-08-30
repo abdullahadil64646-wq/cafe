@@ -1,73 +1,186 @@
-# Welcome to your Lovable project
+# CaféCraft - Artisan Coffee Website
 
-## Project info
+A modern, responsive coffee shop website built with React, TypeScript, and Supabase. Features online ordering, table reservations, and a beautiful showcase of artisan coffee products.
 
-**URL**: https://lovable.dev/projects/74bd9fc4-52c0-487c-8d01-67d183f74b7d
+## 🚀 Project Overview
 
-## How can I edit this code?
+CaféCraft is a full-stack web application for a premium coffee shop that offers:
+- **Hero Landing Page** with stunning coffee imagery
+- **Product Showcase** featuring curated coffee blends
+- **Online Ordering System** with menu and cart functionality
+- **Table Reservation System** with date/time selection
+- **Authentication** via email magic links and Google OAuth
+- **Admin Dashboard** for managing orders and reservations
+- **Image Upload** functionality for café photos
+- **Contact Information** and café location details
 
-There are several ways of editing your application.
+## 🛠 Technology Stack
 
-**Use Lovable**
+### Frontend
+- **React 18** - Modern React with hooks and functional components
+- **TypeScript** - Type-safe JavaScript development
+- **Vite** - Fast build tool and development server
+- **Tailwind CSS** - Utility-first CSS framework with custom design tokens
+- **shadcn/ui** - High-quality, accessible UI components
+- **React Router Dom** - Client-side routing
+- **React Hook Form** - Form handling with validation
+- **Lucide React** - Beautiful icon library
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/74bd9fc4-52c0-487c-8d01-67d183f74b7d) and start prompting.
+### Backend & Database
+- **Supabase** - Backend-as-a-Service with PostgreSQL database
+- **Row Level Security (RLS)** - Database-level authorization
+- **Supabase Auth** - Authentication with magic links and OAuth
+- **Supabase Storage** - File storage for images
 
-Changes made via Lovable will be committed automatically to this repo.
+### State Management & APIs
+- **TanStack Query** - Server state management and caching
+- **Custom React Hooks** - Reusable state logic
+- **RESTful API patterns** - Clean API design
 
-**Use your preferred IDE**
+## 📁 Project Structure
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+```
+src/
+├── components/           # Reusable UI components
+│   ├── ui/              # shadcn/ui components
+│   ├── Hero.tsx         # Landing page hero section
+│   ├── Header.tsx       # Navigation header with auth
+│   ├── FeaturedProducts.tsx # Product showcase
+│   ├── About.tsx        # Company story section
+│   ├── Contact.tsx      # Contact information
+│   ├── Footer.tsx       # Site footer
+│   ├── AuthButton.tsx   # Authentication controls
+│   ├── OrderForm.tsx    # Online ordering form
+│   ├── ReservationForm.tsx # Table booking form
+│   └── CafeImageUpload.tsx # Image upload component
+├── pages/               # Route components
+│   ├── Index.tsx        # Home page layout
+│   ├── Order.tsx        # Ordering page
+│   ├── Reservation.tsx  # Reservation page
+│   ├── Dashboard.tsx    # Admin dashboard
+│   └── NotFound.tsx     # 404 error page
+├── api/                 # API layer functions
+│   ├── cafe.ts          # Café data operations
+│   ├── orders.ts        # Order management
+│   ├── reservations.ts  # Reservation handling
+│   └── upload.ts        # File upload utilities
+├── hooks/               # Custom React hooks
+│   ├── supabaseauth.ts  # Authentication hook
+│   ├── useCafe.ts       # Café data hook
+│   └── use-mobile.tsx   # Mobile detection
+├── integrations/        # Third-party integrations
+│   └── supabase/        # Supabase configuration
+└── lib/                 # Utility functions
+    └── utils.ts         # Helper functions
+```
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+## 🎨 Design System
 
-Follow these steps:
+The project uses a comprehensive design system with:
+- **Custom Color Palette** - Coffee-themed colors (coffee-dark, coffee-medium, warm-accent, cream)
+- **Semantic Tokens** - HSL color values defined in index.css
+- **Responsive Design** - Mobile-first approach with Tailwind breakpoints
+- **Component Variants** - Consistent button, card, and form styling
+- **Typography Scale** - Harmonious text sizing and spacing
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+## 🗄 Database Schema
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+### Tables
+- **orders** - Customer orders with items and status
+- **reservations** - Table bookings with date/time and party size
+- **cafe_images** - Uploaded café photos with metadata
 
-# Step 3: Install the necessary dependencies.
-npm i
+### Authentication
+- Uses Supabase Auth with Row Level Security
+- Magic link email authentication
+- Google OAuth integration
+- User session management
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+## 🔧 Development Setup
+
+### Prerequisites
+- Node.js (v18 or higher)
+- npm or yarn
+- Supabase account (for backend services)
+
+### Environment Variables
+```env
+VITE_SUPABASE_URL=your_supabase_url
+VITE_SUPABASE_PUBLISHABLE_KEY=your_supabase_anon_key
+```
+
+### Installation
+```bash
+# Clone the repository
+git clone <repository-url>
+cd cafecraft
+
+# Install dependencies
+npm install
+
+# Start development server
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+### Development Server
+- Runs on port 8080
+- Hot reload enabled
+- TypeScript type checking
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## 📱 Features in Detail
 
-**Use GitHub Codespaces**
+### Landing Page
+- Responsive hero section with coffee imagery
+- Featured products grid with ratings and pricing
+- Company story and values section
+- Contact information with location details
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+### Authentication System
+- Email magic link authentication
+- Google OAuth integration
+- Session persistence
+- Protected routes for admin features
 
-## What technologies are used for this project?
+### Online Ordering
+- Menu display with product details
+- Shopping cart functionality
+- Order form with customer information
+- Order status tracking
 
-This project is built with:
+### Reservation System
+- Date and time picker
+- Party size selection
+- Customer contact information
+- Reservation confirmation
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+### Admin Dashboard
+- Order management interface
+- Reservation overview
+- Image upload for café gallery
+- Analytics and reporting
 
-## How can I deploy this project?
+## 🚀 Deployment
 
-Simply open [Lovable](https://lovable.dev/projects/74bd9fc4-52c0-487c-8d01-67d183f74b7d) and click on Share -> Publish.
+### Lovable Platform
+1. Visit the [Lovable Project](https://lovable.dev/projects/74bd9fc4-52c0-487c-8d01-67d183f74b7d)
+2. Click "Share" → "Publish"
+3. Configure custom domain if needed
 
-## Can I connect a custom domain to my Lovable project?
+### Self-Hosting
+The project can be deployed to any static hosting provider:
+- Vercel
+- Netlify
+- AWS S3 + CloudFront
+- GitHub Pages
 
-Yes, you can!
+## 🤝 Contributing
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test thoroughly
+5. Submit a pull request
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+## 📄 License
+
+This project is built with [Lovable](https://lovable.dev) and follows modern web development best practices.
